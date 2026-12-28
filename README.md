@@ -8,8 +8,6 @@
 
 [Русская версия](README.ru.md)
 
-Клиентский мод для Майнкрафта: Фем Суль из Drunken Goddess Reflux на главном меню с анимациями!
-
 Client-side Minecraft mod: Femme Soule from Drunken Goddess Reflux in the main menu, with animations!
 
 ## Download
