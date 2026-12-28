@@ -2,23 +2,28 @@
 
 [![Build](https://github.com/EdgorSmith/femme-soule-menu/actions/workflows/build.yml/badge.svg)](https://github.com/EdgorSmith/femme-soule-menu/actions/workflows/build.yml)
 [![Release](https://img.shields.io/github/v/release/EdgorSmith/femme-soule-menu?color=ce7a90)](https://github.com/EdgorSmith/femme-soule-menu/releases/latest)
-![Minecraft 26.3](https://img.shields.io/badge/Minecraft-26.3-58b8a8)
-![Fabric](https://img.shields.io/badge/loader-Fabric-dbb69b)
+![Minecraft 1.21.11 - 26.3](https://img.shields.io/badge/Minecraft-1.21.11%20%E2%80%93%2026.3-58b8a8)
+![Fabric, Forge, NeoForge](https://img.shields.io/badge/loader-Fabric%20%7C%20Forge%20%7C%20NeoForge-dbb69b)
 [![License: MIT](https://img.shields.io/badge/code-MIT-a070e0)](LICENSE)
 
 [Русская версия](README.ru.md)
 
-Client-side Fabric mod that moves Femme Soule from *Drunken Goddess Reflux* into the Minecraft main menu. She replaces the panorama, reacts to the button under your cursor and stays in the background of the other menu screens.
+Клиентский мод для Майнкрафта: Фем Суль из Drunken Goddess Reflux на главном меню с анимациями!
 
-## What it does
+Client-side Minecraft mod: Femme Soule from Drunken Goddess Reflux in the main menu, with animations!
 
-- Animated character with a pose for each button: a toast for Singleplayer, a bow for Quit, a laugh for Mods, and so on
-- The scene follows the mouse and changes its accent color together with the pose
-- Buttons, sliders, text fields, lists and scrollbars are redrawn to match
-- She slides along the button on the server connection screen
-- If the textures fail to load, the vanilla panorama comes back
+## Download
 
-The strength of the motion follows the vanilla *Panorama Scroll Speed* option. At zero only the poses themselves are animated.
+| Minecraft | Fabric | Forge | NeoForge |
+|:---:|:---:|:---:|:---:|
+| **26.3** | [Fabric 26.3](https://github.com/EdgorSmith/femme-soule-menu/releases/download/v1.7.0/femme-soule-menu-1.7.0-fabric-mc26.3.jar) | [Forge 26.3](https://github.com/EdgorSmith/femme-soule-menu/releases/download/v1.7.0/femme-soule-menu-1.7.0-forge-mc26.3.jar) | [NeoForge 26.3](https://github.com/EdgorSmith/femme-soule-menu/releases/download/v1.7.0/femme-soule-menu-1.7.0-neoforge-mc26.3.jar) |
+| **26.2** | [Fabric 26.2](https://github.com/EdgorSmith/femme-soule-menu/releases/download/v1.7.0/femme-soule-menu-1.7.0-fabric-mc26.2.jar) | [Forge 26.2](https://github.com/EdgorSmith/femme-soule-menu/releases/download/v1.7.0/femme-soule-menu-1.7.0-forge-mc26.2.jar) | [NeoForge 26.2](https://github.com/EdgorSmith/femme-soule-menu/releases/download/v1.7.0/femme-soule-menu-1.7.0-neoforge-mc26.2.jar) |
+| **26.1.2** | [Fabric 26.1.2](https://github.com/EdgorSmith/femme-soule-menu/releases/download/v1.7.0/femme-soule-menu-1.7.0-fabric-mc26.1.2.jar) | [Forge 26.1.2](https://github.com/EdgorSmith/femme-soule-menu/releases/download/v1.7.0/femme-soule-menu-1.7.0-forge-mc26.1.2.jar) | [NeoForge 26.1.2](https://github.com/EdgorSmith/femme-soule-menu/releases/download/v1.7.0/femme-soule-menu-1.7.0-neoforge-mc26.1.2.jar) |
+| **26.1.1** | [Fabric 26.1.1](https://github.com/EdgorSmith/femme-soule-menu/releases/download/v1.7.0/femme-soule-menu-1.7.0-fabric-mc26.1.1.jar) | [Forge 26.1.1](https://github.com/EdgorSmith/femme-soule-menu/releases/download/v1.7.0/femme-soule-menu-1.7.0-forge-mc26.1.1.jar) | [NeoForge 26.1.1](https://github.com/EdgorSmith/femme-soule-menu/releases/download/v1.7.0/femme-soule-menu-1.7.0-neoforge-mc26.1.1.jar) |
+| **26.1** | [Fabric 26.1](https://github.com/EdgorSmith/femme-soule-menu/releases/download/v1.7.0/femme-soule-menu-1.7.0-fabric-mc26.1.jar) | [Forge 26.1](https://github.com/EdgorSmith/femme-soule-menu/releases/download/v1.7.0/femme-soule-menu-1.7.0-forge-mc26.1.jar) | [NeoForge 26.1](https://github.com/EdgorSmith/femme-soule-menu/releases/download/v1.7.0/femme-soule-menu-1.7.0-neoforge-mc26.1.jar) |
+| **1.21.11** | [Fabric 1.21.11](https://github.com/EdgorSmith/femme-soule-menu/releases/download/v1.7.0/femme-soule-menu-1.7.0-fabric-mc1.21.11.jar) | [Forge 1.21.11](https://github.com/EdgorSmith/femme-soule-menu/releases/download/v1.7.0/femme-soule-menu-1.7.0-forge-mc1.21.11.jar) | [NeoForge 1.21.11](https://github.com/EdgorSmith/femme-soule-menu/releases/download/v1.7.0/femme-soule-menu-1.7.0-neoforge-mc1.21.11.jar) |
+
+Click your version to download the file. All files are on the [Releases page](https://github.com/EdgorSmith/femme-soule-menu/releases/latest).
 
 ## Screenshots
 
@@ -30,35 +35,26 @@ The strength of the motion follows the vanilla *Panorama Scroll Speed* option. A
 
 ## Requirements
 
-| | |
-|---|---|
-| Minecraft | 26.3 |
-| Fabric Loader | 0.20.1 or newer |
-| Java | 25 or newer |
+- Loader: Fabric (Loader 0.20.1 or newer), Forge or NeoForge
+- Java 25 for Minecraft 26.1 and newer, Java 21 for 1.21.11
 
 Fabric API is not needed. Mod Menu is optional.
 
 ## Install
 
-1. Install [Fabric Loader](https://fabricmc.net/use/installer/) for Minecraft 26.3
-2. Download `femme-soule-menu-1.6.1-mc26.3.jar` from the [latest release](https://github.com/EdgorSmith/femme-soule-menu/releases/latest)
+1. Install [Fabric](https://fabricmc.net/use/installer/), [Forge](https://files.minecraftforge.net/) or [NeoForge](https://neoforged.net/) for your Minecraft version
+2. Download the file for that loader and version from the [table](#download)
 3. Put it in the `mods` folder and start the game
 
 ## Building
 
-You need JDK 25.
+You need JDK 25. The loader and the Minecraft version are set with parameters:
 
 ```sh
-./gradlew build
+./gradlew build -Ploader=fabric -Pminecraft_version=26.3
 ```
 
-The jar ends up in `build/libs`.
-
-## Changing the animation
-
-Clips live in [`clips.json`](src/main/resources/assets/femme_soule_menu/clips.json). `frames` holds the position and size of every picture, `clips` lists which frames to show and for how long, at 24 ticks per second. The button to clip mapping is the `MOODS` table in [`TitleScene`](src/main/java/dev/femmesoule/menu/TitleScene.java).
-
-Both the clips and the textures can be overridden from a resource pack.
+The jar ends up in `fabric/build/libs`, `forge/build/libs` or `neoforge/build/libs`.
 
 ## Credits
 
