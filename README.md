@@ -60,7 +60,6 @@ The jar ends up in `fabric/build/libs`, `forge/build/libs` or `neoforge/build/li
 
 - Mod: woifandspice
 - Character, *Drunken Goddess Reflux*: Alliance Arts Inc.
-- Art and animation: odyk
 
 ## License
 
