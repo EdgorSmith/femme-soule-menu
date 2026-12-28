@@ -1,0 +1,11 @@
+{
+  "required": false,
+  "package": "dev.femmesoule.menu.mixin.modmenu",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "FabricModMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

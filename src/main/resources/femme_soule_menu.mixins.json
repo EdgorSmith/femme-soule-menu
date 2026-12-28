@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "package": "dev.femmesoule.menu.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "AbstractButtonMixin",
+    "AbstractScrollAreaMixin",
+    "AbstractSelectionListMixin",
+    "AbstractSliderButtonMixin",
+    "ConnectScreenMixin",
+    "EditBoxMixin",
+    "MinecraftMixin",
+    "ScreenMixin",
+    "TitleScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
