@@ -32,6 +32,8 @@ if (mc != '26.3') {
 if (mc != '26.3' && mc != '26.2') {
 	renames['blaze3d.GpuFormat'] = 'blaze3d.textures.TextureFormat'
 	renames['GpuFormat.RGBA8_UNORM'] = 'TextureFormat.RGBA8'
+	// the language and accessibility icons stand on both sides of the buttons here
+	renames['HALF_BUTTON = 100'] = 'HALF_BUTTON = 124'
 }
 if (mc == '1.21.11') {
 	renames['GuiGraphicsExtractor'] = 'GuiGraphics'
@@ -45,8 +47,6 @@ if (mc == '1.21.11') {
 	renames['extractListSeparators'] = 'renderListSeparators'
 	renames['extractPanorama'] = 'renderPanorama'
 	renames['extractMenuBackground'] = 'renderMenuBackground'
-	// the language and accessibility icons stand on both sides of the buttons here
-	renames['HALF_BUTTON = 100'] = 'HALF_BUTTON = 124'
 }
 
 def generateSources = tasks.register('generateSources', Sync) {
