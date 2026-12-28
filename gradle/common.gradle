@@ -1,0 +1,100 @@
+// Shared by all loaders. The code in /src is written for Minecraft 26.3,
+// for older versions the renamed classes and methods are replaced before compiling.
+def versions = new Properties()
+rootProject.file('gradle/versions.properties').withInputStream { versions.load(it) }
+
+def mc = minecraft_version
+def target = { String key ->
+	def value = versions.getProperty("${mc}.${key}")
+	if (value == null) {
+		throw new GradleException("No '${key}' for Minecraft ${mc} in gradle/versions.properties")
+	}
+	value
+}
+ext.target = target
+def javaVersion = target('java') as int
+
+version = "${mod_version}+${mc}"
+
+def loaderName = project.name
+def renames = [:]
+if (loaderName != 'fabric') {
+	// the Mods button is called differently there
+	renames['"modmenu.title"'] = '"fml.menu.mods"'
+}
+if (mc != '26.3') {
+	renames['renderpearl.api.pipeline'] = 'blaze3d.pipeline'
+	renames['renderpearl/api/pipeline'] = 'blaze3d/pipeline'
+	renames['renderpearl.api.device'] = 'blaze3d.systems'
+	renames['renderpearl.api.textures'] = 'blaze3d.textures'
+	renames['renderpearl.api.GpuFormat'] = 'blaze3d.GpuFormat'
+}
+if (mc != '26.3' && mc != '26.2') {
+	renames['blaze3d.GpuFormat'] = 'blaze3d.textures.TextureFormat'
+	renames['GpuFormat.RGBA8_UNORM'] = 'TextureFormat.RGBA8'
+	// the language and accessibility icons stand on both sides of the buttons here
+	renames['HALF_BUTTON = 100'] = 'HALF_BUTTON = 124'
+}
+if (mc == '1.21.11') {
+	renames['GuiGraphicsExtractor'] = 'GuiGraphics'
+	renames['LogoRenderer;extractRenderState'] = 'LogoRenderer;renderLogo'
+	renames['extractRenderStateWithTooltipAndSubtitles'] = 'renderWithTooltipAndSubtitles'
+	renames['extractWidgetRenderState'] = 'renderWidget'
+	renames['extractRenderState'] = 'render'
+	renames['extractDefaultSprite'] = 'renderDefaultSprite'
+	renames['extractScrollbar'] = 'renderScrollbar'
+	renames['extractListBackground'] = 'renderListBackground'
+	renames['extractListSeparators'] = 'renderListSeparators'
+	renames['extractPanorama'] = 'renderPanorama'
+	renames['extractMenuBackground'] = 'renderMenuBackground'
+}
+
+def generateSources = tasks.register('generateSources', Sync) {
+	inputs.property 'renames', renames
+	from(rootProject.file('src/main/java')) {
+		if (loaderName != 'fabric') {
+			exclude '**/modmenu/**'
+		}
+	}
+	into layout.buildDirectory.dir('generated/sources/main')
+	filteringCharset = 'UTF-8'
+	filter { String line ->
+		renames.each { from, to -> line = line.replace(from, to) }
+		line
+	}
+}
+
+sourceSets.main {
+	java.srcDirs = [generateSources]
+	resources.srcDir rootProject.file('src/main/resources')
+}
+
+tasks.named('processResources', ProcessResources) {
+	def values = [
+		version: mod_version,
+		minecraft: mc,
+		java: javaVersion,
+		// Mixin in Forge does not know newer levels
+		mixinJava: loaderName == 'forge' ? 21 : javaVersion
+	]
+	inputs.properties values
+	filteringCharset = 'UTF-8'
+	filesMatching(['fabric.mod.json', 'META-INF/*.toml', '*.mixins.json']) {
+		expand values
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+	options.release = javaVersion
+}
+
+// femme-soule-menu-1.7.0-fabric-mc26.3.jar
+base.archivesName = 'femme-soule-menu'
+tasks.withType(AbstractArchiveTask).configureEach {
+	archiveVersion = "${mod_version}-${loaderName}-mc${mc}"
+}
+
+tasks.named('jar', Jar) {
+	from rootProject.file('LICENSE')
+}

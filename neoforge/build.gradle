@@ -1,0 +1,21 @@
+plugins {
+	id 'net.neoforged.moddev' version "${moddev_version}"
+}
+
+apply from: rootProject.file('gradle/common.gradle')
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(target('java'))
+
+neoForge {
+	version = target('neoforge')
+	runs {
+		client {
+			client()
+		}
+	}
+	mods {
+		femme_soule_menu {
+			sourceSet sourceSets.main
+		}
+	}
+}

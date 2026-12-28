@@ -1,7 +1,7 @@
 {
   "required": false,
   "package": "dev.femmesoule.menu.mixin.modmenu",
-  "compatibilityLevel": "JAVA_25",
+  "compatibilityLevel": "JAVA_${mixinJava}",
   "client": [
     "FabricModMixin"
   ],

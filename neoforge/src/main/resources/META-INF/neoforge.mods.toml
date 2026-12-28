@@ -1,0 +1,22 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All rights to the character and art belong to Alliance Arts Inc. and odyk"
+
+[[mods]]
+modId="femme_soule_menu"
+version="${version}"
+displayName="Femme Soule Menu"
+logoFile="assets/femme_soule_menu/icon.png"
+authors="woifandspice"
+credits="Alliance Arts Inc. (character, Drunken Goddess Reflux), odyk (art and animation)"
+description='''Femme Soule from Drunken Goddess Reflux has moved into the main menu.'''
+
+[[mixins]]
+config="femme_soule_menu.mixins.json"
+
+[[dependencies.femme_soule_menu]]
+modId="minecraft"
+type="required"
+versionRange="[${minecraft}]"
+ordering="NONE"
+side="CLIENT"
