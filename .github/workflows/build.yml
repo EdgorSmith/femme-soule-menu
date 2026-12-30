@@ -8,13 +8,25 @@ permissions:
   contents: read
 
 jobs:
+  # every version from gradle/versions.properties, Fabric is there for all of them
+  versions:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.list.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: list
+        run: |
+          matrix=$(sed -nE 's/^([0-9.]+)\.java=.*/fabric \1/p; s/^([0-9.]+)\.(forge|neoforge)=.*/\2 \1/p' gradle/versions.properties \
+            | jq -Rnc '{include: [inputs | split(" ") | {loader: .[0], minecraft: .[1]}]}')
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: versions
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
-      matrix:
-        loader: [fabric, forge, neoforge]
-        minecraft: ['1.21.11', '26.1', '26.1.1', '26.1.2', '26.2', '26.3']
+      matrix: ${{ fromJson(needs.versions.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v6
       - uses: gradle/actions/wrapper-validation@v6
@@ -32,15 +44,19 @@ jobs:
           path: ${{ matrix.loader }}/build/libs/*.jar
           if-no-files-found: error
 
-  # a new mod_version in gradle.properties on main publishes all jars on the Releases page
+  # a new mod_version in gradle.properties on main publishes all jars on the Releases page,
+  # jars for new Minecraft versions are added to the current release
   release:
     if: github.event_name == 'push'
     needs: build
+    concurrency: release
     runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: main
       - uses: actions/download-artifact@v7
         with:
           pattern: femme-soule-menu-*
@@ -49,9 +65,23 @@ jobs:
       - run: |
           version=$(sed -n 's/^mod_version=//p' gradle.properties)
           if gh release view "v$version" > /dev/null 2>&1; then
-            echo "v$version is already published"
-            exit 0
+            gh release view "v$version" --json assets --jq '.assets[].name' > published.txt
+            for jar in libs/*.jar; do
+              grep -qxF "${jar#libs/}" published.txt || gh release upload "v$version" "$jar"
+            done
+            gh release edit "v$version" --notes-file .github/release-notes.md
+          else
+            gh release create "v$version" libs/*.jar --target "$GITHUB_SHA" --title "Femme Soule Menu $version" --notes-file .github/release-notes.md
           fi
-          gh release create "v$version" libs/*.jar --target "$GITHUB_SHA" --title "Femme Soule Menu $version" --notes-file .github/release-notes.md
+
+          gh release view "v$version" --json assets --jq '.assets[].name' > published.txt
+          bash .github/update-readme.sh "$version" published.txt
+          if ! git diff --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -am 'Update the download table'
+            git pull --rebase origin main
+            git push origin main
+          fi
         env:
           GH_TOKEN: ${{ github.token }}
