@@ -13,6 +13,8 @@ def target = { String key ->
 }
 ext.target = target
 def javaVersion = target('java') as int
+def number = { String v -> v.tokenize('.').inject(0) { n, part -> n * 100 + (part as int) } * (v.count('.') == 1 ? 100 : 1) }
+def before = { String v -> number(mc) < number(v) }
 
 version = "${mod_version}+${mc}"
 
@@ -22,20 +24,20 @@ if (loaderName != 'fabric') {
 	// the Mods button is called differently there
 	renames['"modmenu.title"'] = '"fml.menu.mods"'
 }
-if (mc != '26.3') {
+if (before('26.3')) {
 	renames['renderpearl.api.pipeline'] = 'blaze3d.pipeline'
 	renames['renderpearl/api/pipeline'] = 'blaze3d/pipeline'
 	renames['renderpearl.api.device'] = 'blaze3d.systems'
 	renames['renderpearl.api.textures'] = 'blaze3d.textures'
 	renames['renderpearl.api.GpuFormat'] = 'blaze3d.GpuFormat'
 }
-if (mc != '26.3' && mc != '26.2') {
+if (before('26.2')) {
 	renames['blaze3d.GpuFormat'] = 'blaze3d.textures.TextureFormat'
 	renames['GpuFormat.RGBA8_UNORM'] = 'TextureFormat.RGBA8'
 	// the language and accessibility icons stand on both sides of the buttons here
 	renames['HALF_BUTTON = 100'] = 'HALF_BUTTON = 124'
 }
-if (mc == '1.21.11') {
+if (before('26.1')) {
 	renames['GuiGraphicsExtractor'] = 'GuiGraphics'
 	renames['LogoRenderer;extractRenderState'] = 'LogoRenderer;renderLogo'
 	renames['extractRenderStateWithTooltipAndSubtitles'] = 'renderWithTooltipAndSubtitles'
@@ -48,10 +50,24 @@ if (mc == '1.21.11') {
 	renames['extractPanorama'] = 'renderPanorama'
 	renames['extractMenuBackground'] = 'renderMenuBackground'
 }
+if (before('1.21.11')) {
+	renames['net.minecraft.util.Util'] = 'net.minecraft.Util'
+	renames['Identifier'] = 'ResourceLocation'
+	renames['widget.getAlpha()'] = '((dev.femmesoule.menu.mixin.AbstractWidgetAccessor) widget).getAlpha()'
+}
+if (before('1.21.9')) {
+	renames['renderWithTooltipAndSubtitles'] = 'renderWithTooltip'
+}
+
+// src/1.21.10 has the files that differ on 1.21.10 and older, and so on
+def overrides = rootProject.file('src').listFiles()
+	.findAll { it.name != 'main' && number(it.name) >= number(mc) }
+	.sort { -number(it.name) }
 
 def generateSources = tasks.register('generateSources', Sync) {
 	inputs.property 'renames', renames
-	from(rootProject.file('src/main/java')) {
+	duplicatesStrategy = DuplicatesStrategy.INCLUDE
+	from([rootProject.file('src/main/java')] + overrides.collect { new File(it, 'java') }) {
 		if (loaderName != 'fabric') {
 			exclude '**/modmenu/**'
 		}
@@ -67,9 +83,11 @@ def generateSources = tasks.register('generateSources', Sync) {
 sourceSets.main {
 	java.srcDirs = [generateSources]
 	resources.srcDir rootProject.file('src/main/resources')
+	overrides.each { resources.srcDir new File(it, 'resources') }
 }
 
 tasks.named('processResources', ProcessResources) {
+	duplicatesStrategy = DuplicatesStrategy.INCLUDE
 	def values = [
 		version: mod_version,
 		minecraft: mc,

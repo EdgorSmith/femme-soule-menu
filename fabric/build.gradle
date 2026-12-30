@@ -3,8 +3,8 @@ plugins {
 	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}" apply false
 }
 
-// Minecraft is not obfuscated since 26.1, 1.21.11 still has to be remapped
-def obfuscated = minecraft_version == '1.21.11'
+// Minecraft is not obfuscated since 26.1, older versions still have to be remapped
+def obfuscated = minecraft_version.startsWith('1.')
 apply plugin: obfuscated ? 'net.fabricmc.fabric-loom-remap' : 'net.fabricmc.fabric-loom'
 apply from: rootProject.file('gradle/common.gradle')
 
