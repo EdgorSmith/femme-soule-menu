@@ -72,6 +72,17 @@ if (before('1.21.6')) {
 	renames['gui/Font;F)V'] = 'gui/Font;I)V'
 	renames['Font font, float alpha'] = 'Font font, int alpha'
 }
+if (before('1.21.2')) {
+	// no render types and no colors for textures here
+	renames['graphics.blit('] = 'TintedBlit.draw('
+	renames['RenderType::guiTextured'] = 'graphics'
+	renames['net.minecraft.util.ARGB'] = 'net.minecraft.util.FastColor.ARGB32'
+	renames['ARGB.white('] = 'TintedBlit.white('
+	renames['ARGB.'] = 'ARGB32.'
+	renames['blitSprite(Ljava/util/function/Function;'] = 'blitSprite('
+	renames['Function<ResourceLocation, RenderType> pipeline, '] = ''
+	renames['original.call(graphics, pipeline, '] = 'original.call(graphics, '
+}
 
 // src/1.21.10 has the files that differ on 1.21.10 and older, and so on
 def overrides = rootProject.file('src').listFiles()
