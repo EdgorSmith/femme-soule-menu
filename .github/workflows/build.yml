@@ -37,11 +37,12 @@ jobs:
             25
           distribution: 'microsoft'
       - run: chmod +x ./gradlew
-      # Forge maven likes to time out, so try a few times
+      # downloads like to time out, so try a few times and drop what Loom has not finished
       - run: |
-          for i in 1 2 3; do
+          for i in 1 2 3 4 5; do
             ./gradlew build -Ploader=${{ matrix.loader }} -Pminecraft_version=${{ matrix.minecraft }} && exit 0
-            sleep 30
+            rm -rf ~/.gradle/caches/fabric-loom .gradle/loom-cache
+            sleep $((i * 30))
           done
           exit 1
       - uses: actions/upload-artifact@v7
