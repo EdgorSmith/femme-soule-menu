@@ -24,6 +24,7 @@ for mc in $(sed -n 's/\.java=.*//p' gradle/versions.properties | tac); do
 done
 for readme in README.md README.ru.md; do
   sed -i -E -e '/^\| \*\*[0-9]/d' -e '/^\|:---:\|:---:\|:---:\|:---:\|$/r table.txt' \
-    -e "s/Minecraft [0-9.]+ - /Minecraft $oldest - /; s/Minecraft-[0-9.]+%20/Minecraft-$oldest%20/" $readme
+    -e "s/Minecraft [0-9.]+ - /Minecraft $oldest - /; s/Minecraft-[0-9.]+%20/Minecraft-$oldest%20/" \
+    -e "s/Java 21 (for|для) [0-9.]+( - [0-9.]+)?/Java 21 \1 $oldest - 1.21.11/" $readme
 done
 rm table.txt

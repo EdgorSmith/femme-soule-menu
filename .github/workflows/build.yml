@@ -37,7 +37,13 @@ jobs:
             25
           distribution: 'microsoft'
       - run: chmod +x ./gradlew
-      - run: ./gradlew build -Ploader=${{ matrix.loader }} -Pminecraft_version=${{ matrix.minecraft }}
+      # Forge maven likes to time out, so try a few times
+      - run: |
+          for i in 1 2 3; do
+            ./gradlew build -Ploader=${{ matrix.loader }} -Pminecraft_version=${{ matrix.minecraft }} && exit 0
+            sleep 30
+          done
+          exit 1
       - uses: actions/upload-artifact@v7
         with:
           name: femme-soule-menu-${{ matrix.loader }}-mc${{ matrix.minecraft }}
