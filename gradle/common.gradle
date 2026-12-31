@@ -15,6 +15,7 @@ ext.target = target
 def javaVersion = target('java') as int
 def number = { String v -> v.tokenize('.').inject(0) { n, part -> n * 100 + (part as int) } * (v.count('.') == 1 ? 100 : 1) }
 def before = { String v -> number(mc) < number(v) }
+ext.before = before
 
 version = "${mod_version}+${mc}"
 

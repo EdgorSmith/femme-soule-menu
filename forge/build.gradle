@@ -30,6 +30,27 @@ dependencies {
 	implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${target('forge')}")
 }
 
+// Forge ships MixinExtras since 1.21.10, on older versions it goes inside the mod
+if (before('1.21.10')) {
+	configurations {
+		bundled
+		implementation.extendsFrom bundled
+	}
+	dependencies {
+		compileOnly "io.github.llamalad7:mixinextras-common:${mixinextras_version}"
+		annotationProcessor "io.github.llamalad7:mixinextras-common:${mixinextras_version}"
+		bundled "io.github.llamalad7:mixinextras-forge:${mixinextras_version}"
+	}
+	tasks.named('jar', Jar) {
+		from(configurations.bundled) {
+			into 'META-INF/jarjar'
+		}
+		from('src/jarjar') {
+			expand mixinextras: mixinextras_version
+		}
+	}
+}
+
 tasks.named('jar', Jar) {
 	manifest.attributes 'MixinConfigs': 'femme_soule_menu.mixins.json'
 }
