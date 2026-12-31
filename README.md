@@ -2,7 +2,7 @@
 
 [![Build](https://github.com/EdgorSmith/femme-soule-menu/actions/workflows/build.yml/badge.svg)](https://github.com/EdgorSmith/femme-soule-menu/actions/workflows/build.yml)
 [![Release](https://img.shields.io/github/v/release/EdgorSmith/femme-soule-menu?color=ce7a90)](https://github.com/EdgorSmith/femme-soule-menu/releases/latest)
-![Minecraft 1.21.5 - 26.3](https://img.shields.io/badge/Minecraft-1.21.5%20%E2%80%93%2026.3-58b8a8)
+![Minecraft 1.21.4 - 26.3](https://img.shields.io/badge/Minecraft-1.21.4%20%E2%80%93%2026.3-58b8a8)
 ![Fabric, Forge, NeoForge](https://img.shields.io/badge/loader-Fabric%20%7C%20Forge%20%7C%20NeoForge-dbb69b)
 [![License: MIT](https://img.shields.io/badge/code-MIT-a070e0)](LICENSE)
 
@@ -26,6 +26,7 @@ Client-side Minecraft mod: Femme Soule from Drunken Goddess Reflux in the main m
 | **1.21.7** | [Fabric 1.21.7](https://github.com/EdgorSmith/femme-soule-menu/releases/download/v1.7.0/femme-soule-menu-1.7.0-fabric-mc1.21.7.jar) | [Forge 1.21.7](https://github.com/EdgorSmith/femme-soule-menu/releases/download/v1.7.0/femme-soule-menu-1.7.0-forge-mc1.21.7.jar) | [NeoForge 1.21.7](https://github.com/EdgorSmith/femme-soule-menu/releases/download/v1.7.0/femme-soule-menu-1.7.0-neoforge-mc1.21.7.jar) |
 | **1.21.6** | [Fabric 1.21.6](https://github.com/EdgorSmith/femme-soule-menu/releases/download/v1.7.0/femme-soule-menu-1.7.0-fabric-mc1.21.6.jar) | [Forge 1.21.6](https://github.com/EdgorSmith/femme-soule-menu/releases/download/v1.7.0/femme-soule-menu-1.7.0-forge-mc1.21.6.jar) | [NeoForge 1.21.6](https://github.com/EdgorSmith/femme-soule-menu/releases/download/v1.7.0/femme-soule-menu-1.7.0-neoforge-mc1.21.6.jar) |
 | **1.21.5** | [Fabric 1.21.5](https://github.com/EdgorSmith/femme-soule-menu/releases/download/v1.7.0/femme-soule-menu-1.7.0-fabric-mc1.21.5.jar) | [Forge 1.21.5](https://github.com/EdgorSmith/femme-soule-menu/releases/download/v1.7.0/femme-soule-menu-1.7.0-forge-mc1.21.5.jar) | [NeoForge 1.21.5](https://github.com/EdgorSmith/femme-soule-menu/releases/download/v1.7.0/femme-soule-menu-1.7.0-neoforge-mc1.21.5.jar) |
+| **1.21.4** | [Fabric 1.21.4](https://github.com/EdgorSmith/femme-soule-menu/releases/download/v1.7.0/femme-soule-menu-1.7.0-fabric-mc1.21.4.jar) | [Forge 1.21.4](https://github.com/EdgorSmith/femme-soule-menu/releases/download/v1.7.0/femme-soule-menu-1.7.0-forge-mc1.21.4.jar) | [NeoForge 1.21.4](https://github.com/EdgorSmith/femme-soule-menu/releases/download/v1.7.0/femme-soule-menu-1.7.0-neoforge-mc1.21.4.jar) |
 
 Click your version to download the file. All files are on the [Releases page](https://github.com/EdgorSmith/femme-soule-menu/releases/latest).
 
@@ -40,7 +41,7 @@ Click your version to download the file. All files are on the [Releases page](ht
 ## Requirements
 
 - Loader: Fabric (Loader 0.20.1 or newer), Forge or NeoForge
-- Java 25 for Minecraft 26.1 and newer, Java 21 for 1.21.5 - 1.21.11
+- Java 25 for Minecraft 26.1 and newer, Java 21 for 1.21.4 - 1.21.11
 
 Fabric API is not needed. Mod Menu is optional.
 
