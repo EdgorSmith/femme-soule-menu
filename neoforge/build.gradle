@@ -19,3 +19,11 @@ neoForge {
 		}
 	}
 }
+
+// NeoForge for 1.21 ships an old MixinExtras without WrapMethod, a newer one goes inside the mod
+if (before('1.21.1')) {
+	dependencies {
+		implementation "io.github.llamalad7:mixinextras-neoforge:${mixinextras_version}"
+		jarJar "io.github.llamalad7:mixinextras-neoforge:${mixinextras_version}"
+	}
+}
