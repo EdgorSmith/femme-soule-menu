@@ -1,0 +1,18 @@
+package dev.femmesoule.menu;
+
+import com.mojang.blaze3d.platform.NativeImage;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.renderpearl.api.GpuFormat;
+import com.mojang.renderpearl.api.device.GpuDevice;
+import net.minecraft.client.renderer.texture.AbstractTexture;
+import net.minecraft.resources.Identifier;
+
+final class SmoothTexture extends AbstractTexture {
+	SmoothTexture(Identifier id, NativeImage image) {
+		GpuDevice device = RenderSystem.getDevice();
+		this.texture = device.createTexture(id::toString, GpuFormat.RGBA8_UNORM, image.getWidth(), image.getHeight(), 1);
+		this.setFilter(true, false);
+		this.setClamp(true);
+		device.createCommandEncoder().writeToTexture(this.texture, image);
+	}
+}

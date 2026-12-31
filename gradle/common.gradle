@@ -59,6 +59,19 @@ if (before('1.21.11')) {
 if (before('1.21.9')) {
 	renames['renderWithTooltipAndSubtitles'] = 'renderWithTooltip'
 }
+if (before('1.21.6')) {
+	// the menu is still drawn in 3D with render types here
+	renames['org.joml.Matrix3x2fStack'] = 'dev.femmesoule.menu.FlatPose'
+	renames['Matrix3x2fStack'] = 'FlatPose'
+	renames['graphics.pose()'] = 'new FlatPose(graphics.pose())'
+	renames['net.minecraft.client.renderer.RenderPipelines'] = 'net.minecraft.client.renderer.RenderType'
+	renames['RenderPipelines.GUI_TEXTURED'] = 'RenderType::guiTextured'
+	renames['import com.mojang.blaze3d.pipeline.RenderPipeline;'] = 'import java.util.function.Function;\nimport net.minecraft.client.renderer.RenderType;'
+	renames['Lcom/mojang/blaze3d/pipeline/RenderPipeline;'] = 'Ljava/util/function/Function;'
+	renames['RenderPipeline pipeline'] = 'Function<ResourceLocation, RenderType> pipeline'
+	renames['gui/Font;F)V'] = 'gui/Font;I)V'
+	renames['Font font, float alpha'] = 'Font font, int alpha'
+}
 
 // src/1.21.10 has the files that differ on 1.21.10 and older, and so on
 def overrides = rootProject.file('src').listFiles()
