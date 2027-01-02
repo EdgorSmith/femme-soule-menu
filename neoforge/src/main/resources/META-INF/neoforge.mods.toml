@@ -1,4 +1,4 @@
-modLoader="javafml"
+modLoader="${modLoader}"
 loaderVersion="[1,)"
 license="All rights to the character and art belong to Alliance Arts Inc. and odyk"
 

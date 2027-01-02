@@ -6,17 +6,31 @@ apply from: rootProject.file('gradle/common.gradle')
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(target('java'))
 
+// NeoForge builds that ModDevGradle can not set up, there the mod is compiled against plain Minecraft
+def neoForm = versions.getProperty("${minecraft_version}.neoform")
+
 neoForge {
-	version = target('neoforge')
-	runs {
-		client {
-			client()
+	if (neoForm != null) {
+		neoFormVersion = neoForm
+	} else {
+		version = target('neoforge')
+		runs {
+			client {
+				client()
+			}
 		}
 	}
 	mods {
 		femme_soule_menu {
 			sourceSet sourceSets.main
 		}
+	}
+}
+
+if (neoForm != null) {
+	dependencies {
+		compileOnly 'net.fabricmc:sponge-mixin:0.13.4+mixin.0.8.5'
+		compileOnly "io.github.llamalad7:mixinextras-common:${mixinextras_version}"
 	}
 }
 

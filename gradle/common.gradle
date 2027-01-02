@@ -12,6 +12,7 @@ def target = { String key ->
 	value
 }
 ext.target = target
+ext.versions = versions
 def javaVersion = target('java') as int
 def number = { String v -> v.tokenize('.').inject(0) { n, part -> n * 100 + (part as int) } * (v.count('.') == 1 ? 100 : 1) }
 def before = { String v -> number(mc) < number(v) }
@@ -121,7 +122,9 @@ tasks.named('processResources', ProcessResources) {
 		minecraft: mc,
 		java: javaVersion,
 		// Mixin in Forge does not know newer levels
-		mixinJava: loaderName == 'forge' ? (before('1.21') ? 17 : 21) : javaVersion
+		mixinJava: loaderName == 'forge' ? (before('1.21') ? 17 : 21) : javaVersion,
+		// older NeoForge wants a class for every javafml mod
+		modLoader: before('1.20.6') ? 'lowcodefml' : 'javafml'
 	]
 	inputs.properties values
 	filteringCharset = 'UTF-8'
