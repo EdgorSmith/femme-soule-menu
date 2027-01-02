@@ -83,6 +83,9 @@ if (before('1.21.2')) {
 	renames['Function<ResourceLocation, RenderType> pipeline, '] = ''
 	renames['original.call(graphics, pipeline, '] = 'original.call(graphics, '
 }
+if (before('1.21')) {
+	renames['ResourceLocation.fromNamespaceAndPath('] = 'new ResourceLocation('
+}
 
 // src/1.21.10 has the files that differ on 1.21.10 and older, and so on
 def overrides = rootProject.file('src').listFiles()
@@ -118,7 +121,7 @@ tasks.named('processResources', ProcessResources) {
 		minecraft: mc,
 		java: javaVersion,
 		// Mixin in Forge does not know newer levels
-		mixinJava: loaderName == 'forge' ? 21 : javaVersion
+		mixinJava: loaderName == 'forge' ? (before('1.21') ? 17 : 21) : javaVersion
 	]
 	inputs.properties values
 	filteringCharset = 'UTF-8'
