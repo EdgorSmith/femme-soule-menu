@@ -8,7 +8,8 @@ permissions:
   contents: read
 
 jobs:
-  # every version from gradle/versions.properties, Fabric is there for all of them
+  # every version from gradle/versions.properties, Fabric is there for all of them,
+  # on main only the jars that are not in the release yet
   versions:
     runs-on: ubuntu-24.04
     outputs:
@@ -17,12 +18,21 @@ jobs:
       - uses: actions/checkout@v6
       - id: list
         run: |
+          version=$(sed -n 's/^mod_version=//p' gradle.properties)
+          : > published.txt
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            gh release view "v$version" --json assets --jq '.assets[].name' > published.txt || true
+          fi
           matrix=$(sed -nE 's/^([0-9.]+)\.java=.*/fabric \1/p; s/^([0-9.]+)\.(forge|neoforge)=.*/\2 \1/p' gradle/versions.properties \
+            | while read -r loader mc; do grep -qxF "femme-soule-menu-$version-$loader-mc$mc.jar" published.txt || echo "$loader $mc"; done \
             | jq -Rnc '{include: [inputs | split(" ") | {loader: .[0], minecraft: .[1]}]}')
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
 
   build:
     needs: versions
+    if: needs.versions.outputs.matrix != '{"include":[]}'
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
